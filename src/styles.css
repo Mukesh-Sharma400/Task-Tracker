@@ -1,0 +1,127 @@
+:root {
+  color-scheme: light dark;
+  --ground: light-dark(#f1f5f2, #0f1714);
+  --surface: light-dark(#ffffff, #19241f);
+  --ink: light-dark(#14231c, #e8f0eb);
+  --ink-soft: light-dark(#54655c, #9fb2a8);
+  --border: light-dark(#d8e1db, #2b3a33);
+  --border-strong: light-dark(#85978d, #64786d);
+  --accent: light-dark(#0d6b48, #5fd3a0);
+  --on-accent: light-dark(#ffffff, #07251a);
+  /* The current time, and what is late */
+  --now: light-dark(#bf3a12, #ff9a70);
+
+  background: var(--ground);
+  color: var(--ink);
+  font-family: 'Schibsted Grotesk', sans-serif;
+  line-height: 1.5;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+body,
+h1,
+h2,
+p,
+ul {
+  margin: 0;
+  padding: 0;
+}
+
+h1,
+h2 {
+  line-height: 1.2;
+}
+
+h2 {
+  font-size: 1.25rem;
+}
+
+ul {
+  list-style: none;
+}
+
+a {
+  color: inherit;
+  text-underline-offset: 3px;
+}
+
+button,
+input {
+  font: inherit;
+  color: inherit;
+}
+
+button {
+  cursor: pointer;
+}
+
+:focus-visible {
+  outline: 3px solid var(--accent);
+  outline-offset: 2px;
+}
+
+header :focus-visible {
+  outline-color: #ff8a5c;
+}
+
+.button {
+  min-height: 44px;
+  padding: 8px 18px;
+  border: 1px solid transparent;
+  border-radius: 8px;
+  background: var(--accent);
+  color: var(--on-accent);
+  font-weight: 600;
+}
+
+.button:hover {
+  background: color-mix(in srgb, var(--accent) 88%, var(--ink));
+}
+
+.button.quiet {
+  border-color: var(--border-strong);
+  background: var(--surface);
+  color: var(--ink);
+}
+
+.button:disabled {
+  opacity: 0.5;
+  cursor: default;
+}
+
+.icon-button {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border: 0;
+  border-radius: 8px;
+  background: none;
+  color: var(--ink-soft);
+}
+
+.icon-button:hover {
+  background: var(--ground);
+  color: var(--ink);
+}
+
+svg path {
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+}

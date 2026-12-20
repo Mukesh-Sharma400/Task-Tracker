@@ -1,0 +1,118 @@
+<div class="layout">
+  <header>
+    <p class="name">
+      <img src="favicon.svg" alt="" width="32" height="32" />
+      Task Tracker
+    </p>
+    <h1>{{ date() }}</h1>
+    <p>{{ summary() }}</p>
+    <app-week [(selected)]="selectedDay" />
+  </header>
+
+  <section class="new" aria-labelledby="new">
+    <h2 id="new">New task</h2>
+    <app-task-form [startDay]="selectedDay() || clock.today()" (saved)="store.add($event)" />
+  </section>
+
+  <main>
+    @if (!store.canSave()) {
+      <p class="warning" role="alert">
+        Your browser isn't saving changes. They will be lost when you close this tab.
+      </p>
+    }
+
+    @if (!store.tasks().length) {
+      <div class="empty">
+        <h2>No tasks yet</h2>
+        <p>Add your first one, or look around with a few examples.</p>
+        <button type="button" class="button" (click)="store.addSamples()">Add examples</button>
+      </div>
+    } @else {
+      <div class="tools">
+        <input
+          type="search"
+          aria-label="Search tasks"
+          placeholder="Search tasks"
+          [value]="search()"
+          (input)="search.set($any($event.target).value)"
+        />
+        @if (selectedDay()) {
+          <button type="button" class="button quiet" (click)="selectedDay.set('')">
+            Show all days
+          </button>
+        }
+      </div>
+
+      @for (section of sections(); track section.id) {
+        <section [attr.aria-labelledby]="section.id">
+          <h2 [id]="section.id">
+            {{ section.title }}
+            @if (section.tasks.length) {
+              <span class="count">{{ section.tasks.length }}</span>
+            }
+          </h2>
+          <ul>
+            @let now = section.id === 'today' ? nowIndex(section.tasks) : -1;
+            @for (task of section.tasks; track task.id) {
+              @if ($index === now) {
+                <li class="now">{{ time() }}</li>
+              }
+              <li>
+                <app-task-item
+                  [task]="task"
+                  [showDay]="section.id === 'late' || section.id === 'later'"
+                />
+              </li>
+            }
+            @if (now === section.tasks.length) {
+              <li class="now">{{ time() }}</li>
+            }
+          </ul>
+          @if (!section.tasks.length) {
+            <p class="none">Nothing to do.</p>
+          }
+        </section>
+      } @empty {
+        @if (!done().length) {
+          <p class="none">No tasks match your search.</p>
+        }
+      }
+
+      @if (done().length && !selectedDay()) {
+        <details [open]="search().trim() !== ''">
+          <summary>
+            Done <span class="count">{{ done().length }}</span>
+          </summary>
+          <ul>
+            @for (task of done(); track task.id) {
+              <li><app-task-item [task]="task" [showDay]="true" /></li>
+            }
+          </ul>
+          @if (!search().trim()) {
+            <button type="button" class="button quiet" (click)="clearDone()">
+              Delete all done tasks
+            </button>
+          }
+        </details>
+      }
+    }
+  </main>
+
+  <footer>
+    <p>Your tasks are only saved in this browser.</p>
+    <p>Made by <a href="https://mukesh-sharma.vercel.app/">Mukesh Sharma</a></p>
+  </footer>
+</div>
+
+<div class="toast-area" role="status">
+  @if (toaster.toast(); as toast) {
+    <div class="toast">
+      <p>{{ toast.text }}</p>
+      @if (toast.undo) {
+        <button type="button" (click)="undo()">Undo</button>
+      } @else {
+        <button type="button" (click)="toaster.close()">Close</button>
+      }
+    </div>
+  }
+</div>

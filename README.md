@@ -1,28 +1,41 @@
-# TaskTracker
+# Task Tracker
 
-This project was generated with [Angular CLI](https://github.com/angular/angular-cli) version 13.1.1.
+A task list that shows what is late, what is due today and what comes next.
 
-## Development server
+![Tasks for today, with a line at the current time](./thumbnail.webp)
 
-Run `ng serve` for a dev server. Navigate to `http://localhost:4200/`. The app will automatically reload if you change any of the source files.
+## Features
 
-## Code scaffolding
+- Tasks of today are sorted by time, around a line that shows the current time
+- Late, coming up and undated tasks have their own lists
+- The next seven days at a glance, with one click to see a single day
+- Reminders while Task Tracker is open in a tab
+- Tasks can be edited, searched and ticked off, and deleting can be undone
+- Light and dark mode that follow your device, on desktop and mobile
 
-Run `ng generate component component-name` to generate a new component. You can also use `ng generate directive|pipe|service|class|guard|interface|enum|module`.
+Tasks are saved in the browser, so there is no account or server. They are not
+shared between devices, and clearing the browser's data deletes them.
 
-## Build
+## Built with
 
-Run `ng build` to build the project. The build artifacts will be stored in the `dist/` directory.
+Angular 22 with signals, TypeScript, and Vitest for the tests.
 
-## Running unit tests
+## Run it locally
 
-Run `ng test` to execute the unit tests via [Karma](https://karma-runner.github.io).
+You need Node.js 26.
 
-## Running end-to-end tests
+```sh
+npm install
+npm start
+```
 
-Run `ng e2e` to execute the end-to-end tests via a platform of your choice. To use this command, you need to first add a package that implements end-to-end testing capabilities.
+Task Tracker opens at http://localhost:4200.
 
-## Further help
+| Command         | What it does                         |
+| --------------- | ------------------------------------ |
+| `npm test`      | Runs the tests                       |
+| `npm run build` | Builds the site into the dist folder |
 
-To get more help on the Angular CLI use `ng help` or go check out the [Angular CLI Overview and Command Reference](https://angular.io/cli) page.
-"# Task-Tracker" 
+## Author
+
+[Mukesh Sharma](https://mukesh-sharma.vercel.app/)
