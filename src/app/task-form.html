@@ -1,0 +1,64 @@
+<form [class.blank]="!task() && !text().trim()" (submit)="save($event)">
+  <label>
+    Task
+    <input
+      required
+      maxlength="200"
+      autocomplete="off"
+      [value]="text()"
+      (input)="text.set(valueOf($event))"
+    />
+  </label>
+
+  <div class="when">
+    <label>
+      Day
+      <input type="date" max="9999-12-31" [value]="day()" (input)="setDay(valueOf($event))" />
+    </label>
+    <label>
+      Time
+      <input type="time" [value]="time()" (input)="setTime(valueOf($event))" />
+    </label>
+  </div>
+
+  <div class="shortcuts" role="group" aria-label="Day">
+    @for (shortcut of shortcuts(); track shortcut.label) {
+      <button
+        type="button"
+        [attr.aria-pressed]="day() === shortcut.day"
+        (click)="setDay(shortcut.day)"
+      >
+        {{ shortcut.label }}
+      </button>
+    }
+  </div>
+
+  <div>
+    <label class="reminder">
+      <input
+        type="checkbox"
+        [checked]="reminder()"
+        [disabled]="!time()"
+        [attr.aria-describedby]="id"
+        (change)="setReminder($event)"
+      />
+      Remind me
+    </label>
+    <p class="hint" [id]="id">
+      @if (time()) {
+        Works while Task Tracker is open in a tab.
+      } @else {
+        Set a time to get a reminder.
+      }
+    </p>
+  </div>
+
+  <div class="actions">
+    <button class="button" [disabled]="!text().trim()">
+      {{ task() ? 'Save' : 'Add task' }}
+    </button>
+    @if (task()) {
+      <button type="button" class="button quiet" (click)="cancelled.emit()">Cancel</button>
+    }
+  </div>
+</form>
